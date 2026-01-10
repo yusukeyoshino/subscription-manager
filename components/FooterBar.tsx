@@ -3,49 +3,60 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 export default function FooterBar({
   onAdd,
-  onSettings,
+  onToggleLanguage,
 }: {
   onAdd: () => void;
-  onSettings: () => void;
+  onToggleLanguage: () => void;
 }) {
   return (
     <View style={styles.container}>
-      <View style={styles.side} />
+      <View style={styles.side}>
+        <Pressable
+          onPress={onToggleLanguage}
+          hitSlop={10}
+          style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.8 }]}
+        >
+          <Ionicons name="language-outline" size={22} color="#111827" />
+        </Pressable>
+      </View>
+
       <Pressable
         onPress={onAdd}
         style={({ pressed }) => [styles.plusBtn, pressed && { opacity: 0.85 }]}
       >
         <Ionicons name="add" size={30} color="#fff" />
       </Pressable>
-      <Pressable
-        onPress={onSettings}
-        style={({ pressed }) => [styles.sideBtn, pressed && { opacity: 0.75 }]}
-      >
-        <Ionicons name="settings-outline" size={24} color="#111827" />
-      </Pressable>
+
+      <View style={styles.side} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    height: 78,
+    height: 96,
     paddingHorizontal: 16,
-    backgroundColor: "#fff",
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "#E5E7EB",
+    paddingBottom: 16,
+    backgroundColor: "#F3F4F6",
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "flex-end",
     justifyContent: "space-between",
   },
-  side: { width: 44, height: 44 },
-  sideBtn: {
+  side: {
+    width: 60,
+    height: 60,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  iconBtn: {
     width: 44,
     height: 44,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#F3F4F6",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "rgba(0,0,0,0.06)",
   },
   plusBtn: {
     width: 60,

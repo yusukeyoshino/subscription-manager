@@ -67,7 +67,10 @@ export default function IconPickerModal({
             contentContainerStyle={styles.grid}
             renderItem={({ item }) => (
               <Pressable
-                onPress={() => onPick(item)}
+                onPress={() => {
+                  onPick(item);
+                  onClose();
+                }}
                 style={({ pressed }) => [
                   styles.cell,
                   pressed && { opacity: 0.7 },

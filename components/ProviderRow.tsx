@@ -1,4 +1,3 @@
-import { Ionicons } from "@expo/vector-icons";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import type { Provider } from "../data/providers";
 
@@ -11,42 +10,44 @@ export default function ProviderRow({
   onAdd: () => void;
   isSelected?: boolean;
 }) {
+  const hasIcon = !!item.iconUrl;
+
   return (
     <Pressable
       onPress={onAdd}
       style={({ pressed }) => [
         styles.row,
-        { borderColor: item.color },
-        pressed && { opacity: 0.85 },
+        pressed && { opacity: 0.9 },
+        isSelected && { borderColor: "rgba(17,24,39,0.25)" },
       ]}
     >
       <View style={styles.left}>
-        <Image source={{ uri: item.iconUrl }} style={styles.icon} />
+        {hasIcon ? (
+          <View style={styles.icon}>
+            <Image source={{ uri: item.iconUrl }} style={styles.iconImg} />
+          </View>
+        ) : null}
+
         <Text style={styles.name} numberOfLines={1}>
           {item.name}
         </Text>
       </View>
-
-      {isSelected ? (
-        <Ionicons name="checkmark" size={22} color="#111827" />
-      ) : (
-        <Ionicons name="add" size={28} color={item.color} />
-      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   row: {
-    height: 70,
+    height: 66,
     borderRadius: 16,
-    backgroundColor: "#fff",
-    borderWidth: 2,
-    paddingHorizontal: 16,
+    borderWidth: 1,
+    borderColor: "rgba(0,0,0,0.06)",
+    paddingHorizontal: 14,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 12,
+    backgroundColor: "#FFFFFF",
   },
   left: {
     flexDirection: "row",
@@ -55,6 +56,16 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingRight: 12,
   },
-  icon: { width: 36, height: 36, borderRadius: 10, backgroundColor: "#fff" },
+  icon: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "rgba(0,0,0,0.06)",
+  },
+  iconImg: { width: 22, height: 22, resizeMode: "contain" },
   name: { fontSize: 18, fontWeight: "700", color: "#111827", flexShrink: 1 },
 });
